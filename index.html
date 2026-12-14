@@ -6,46 +6,56 @@
 <title>오늘 뭐 먹지? | 저녁 메뉴 룰렛</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:25px 15px;font-family:"Malgun Gothic",Arial,sans-serif;background:linear-gradient(135deg,#eef2ff,#fdf2f8);color:#1e293b;min-height:100vh}
-.container{max-width:650px;margin:auto}
-header{text-align:center;margin-bottom:25px}
-header h1{font-size:32px;margin-bottom:10px}
-header p{color:#64748b;font-size:15px}
-.card{background:white;border-radius:24px;padding:25px;margin-bottom:20px;box-shadow:0 10px 35px #00000012}
-h2{font-size:19px;margin-top:0}
-.categories{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.category-btn{border:1px solid #e2e8f0;background:#f8fafc;color:#334155;padding:10px 15px;border-radius:30px;cursor:pointer;font-size:14px;font-weight:bold}
+:root{font-family:"Malgun Gothic",Arial,sans-serif;color:#1e293b}
+body{margin:0;padding:24px 14px;background:linear-gradient(135deg,#eef2ff,#fdf2f8);min-height:100vh}
+.container{max-width:720px;margin:auto}
+header{text-align:center;margin:12px 0 26px}
+header h1{font-size:clamp(27px,6vw,36px);margin:0 0 10px}
+header p,.muted{color:#64748b;font-size:14px;line-height:1.7}
+.card{background:#fff;border-radius:22px;padding:24px;margin-bottom:18px;box-shadow:0 8px 28px #18223a10}
+h2{font-size:19px;margin:0 0 14px}
+.categories{display:flex;flex-wrap:wrap;gap:9px}
+.category-btn{border:1px solid #dbe1eb;border-radius:24px;background:#f8fafc;padding:10px 15px;cursor:pointer;color:#334155;font-weight:700}
 .category-btn.active{background:#4f46e5;color:white;border-color:#4f46e5}
-.wheel-info{display:flex;justify-content:space-between;margin-bottom:20px;font-size:14px;color:#64748b}
-.wheel-container{position:relative;width:100%;max-width:420px;margin:auto}
+.wheel-info{display:flex;justify-content:space-between;gap:10px;color:#64748b;font-size:14px;margin-bottom:18px}
+.wheel-wrap{max-width:420px;margin:auto;position:relative}
 canvas{display:block;width:100%;height:auto}
-.pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid #1e293b;z-index:2}
-.spin-btn{display:block;width:100%;margin-top:25px;padding:18px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border:0;border-radius:16px;color:white;font-size:19px;font-weight:bold;cursor:pointer}
-.spin-btn:hover{filter:brightness(1.08)}
-.result{margin-top:20px;padding:20px;border-radius:16px;background:#eef2ff;text-align:center;color:#4338ca;font-size:21px;font-weight:bold;overflow-wrap:anywhere}
-.menu-form{display:flex;gap:10px;margin:15px 0}
-.menu-input{flex:1;min-width:0;padding:13px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
-.add-btn{background:#1e293b;color:white;border:0;padding:12px 18px;border-radius:10px;cursor:pointer;font-weight:bold}
-.menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
-.menu-item{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:11px;border:1px solid #e2e8f0;border-radius:10px;font-size:14px;min-width:0}
-.menu-item span{overflow-wrap:anywhere;min-width:0}
-.delete-btn{border:0;background:transparent;color:#ef4444;font-size:19px;cursor:pointer;flex-shrink:0}
-.reset-btn{margin-top:20px;background:transparent;border:0;color:#4f46e5;cursor:pointer;text-decoration:underline}
-.history-list{list-style:none;padding:0;margin:15px 0}
-.history-list li{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:13px 15px;margin-bottom:9px;font-size:15px;font-weight:600;color:#334155}
-.history-list li:first-child{background:#eef2ff;border-color:#c7d2fe;color:#4338ca}
-.history-list .history-empty{color:#64748b;font-weight:normal;text-align:center}
-button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,input:focus-visible{outline:3px solid #818cf8;outline-offset:2px}
-footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px}
-@media(max-width:480px){.card{padding:17px}header h1{font-size:27px}}
+.pointer{position:absolute;left:50%;top:-4px;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid #1e293b;z-index:1}
+.primary{width:100%;padding:16px;border:0;border-radius:14px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white;font-size:18px;font-weight:800;cursor:pointer;margin-top:20px}
+.primary:disabled,button:disabled{opacity:.5;cursor:not-allowed}
+.result{margin-top:18px;padding:18px;background:#eef2ff;border-radius:14px;color:#4338ca;text-align:center;font-size:21px;font-weight:800;overflow-wrap:anywhere}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=number]{min-width:0;flex:1;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px}
+.small-btn{border:0;background:#1e293b;color:white;padding:12px 15px;border-radius:10px;cursor:pointer;font-weight:700}
+.secondary{border:1px solid #c7d2fe;background:#eef2ff;color:#4338ca;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+.history{list-style:none;margin:0;padding:0}
+.history li{padding:12px 14px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:8px;background:#f8fafc}
+.history li:first-child{background:#eef2ff;color:#4338ca}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}
+.menu-item{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid #e2e8f0;border-radius:11px;min-width:0}
+.menu-item label{display:flex;align-items:center;gap:8px;flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px;cursor:pointer}
+.menu-item.excluded{background:#f1f5f9;color:#94a3b8}
+.menu-item.excluded label{text-decoration:line-through}
+.remove{border:0;background:transparent;color:#dc2626;font-size:20px;cursor:pointer}
+.link-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.link-buttons a{flex:1;text-align:center;text-decoration:none;background:#4f46e5;color:white;border-radius:11px;padding:13px;font-weight:700}
+.link-buttons a:last-child{background:#0f766e}
+.link-buttons a[aria-disabled=true]{pointer-events:none;opacity:.45}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc-grid label{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:14px}
+.calc-result{background:#f0fdf4;color:#166534;padding:18px;border-radius:12px;margin-top:15px;text-align:center;font-size:20px;font-weight:800}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer{text-align:center;color:#94a3b8;padding:16px;font-size:12px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #818cf8;outline-offset:3px}
+@media(max-width:480px){.card{padding:17px}.menu-grid{grid-template-columns:1fr}.calc-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
 <h1>🍽️ 오늘 뭐 먹지?</h1>
-<p>저녁 메뉴 고민은 이제 그만! 룰렛에게 맡겨보세요.</p>
+<p>고민은 그만! 룰렛으로 저녁 메뉴를 정해보세요.</p>
 </header>
 
 <section class="card">
@@ -56,32 +66,69 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px}
 <section class="card">
 <div class="wheel-info">
 <strong>🎯 저녁 메뉴 룰렛</strong>
-<span id="menuCount">0개 메뉴</span>
+<span id="menuCount">0개 후보</span>
 </div>
-<div class="wheel-container">
+<div class="wheel-wrap">
 <div class="pointer"></div>
-<canvas id="wheel" width="600" height="600" role="img" aria-label="저녁 메뉴 선택 룰렛"></canvas>
+<canvas id="wheel" width="600" height="600" role="img" aria-label="저녁 메뉴 룰렛"></canvas>
 </div>
-<button class="spin-btn" id="spinBtn" type="button">🎡 룰렛 돌리기!</button>
+<button id="spinBtn" class="primary" type="button">🎡 룰렛 돌리기!</button>
 <div class="result" id="result" role="status" aria-live="polite">오늘의 저녁 메뉴는?</div>
+<div class="toolbar" style="margin-top:15px">
+<label><input type="checkbox" id="soundToggle" checked> 🔊 효과음 켜기</label>
+<span class="muted">소리는 브라우저 설정에 따라 달라질 수 있습니다.</span>
+</div>
 </section>
 
-<section class="card" id="historySection">
+<section class="card">
+<h2>📍 광주 맛집 찾아보기</h2>
+<p class="muted">룰렛에서 당첨된 음식으로 광주광역시 맛집을 검색합니다.</p>
+<p id="mapStatus" class="muted">먼저 룰렛을 돌려주세요.</p>
+<div class="link-buttons">
+<a id="naverMap" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">🟢 네이버 지도</a>
+<a id="googleMap" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">🌍 구글 지도</a>
+</div>
+</section>
+
+<section class="card">
+<div class="toolbar">
 <h2>🕒 최근 추천 메뉴</h2>
-<p style="color:#64748b;font-size:14px">최근 5번의 룰렛 결과를 확인할 수 있습니다.</p>
-<ol id="historyList" class="history-list"></ol>
-<button id="clearHistoryBtn" class="reset-btn" type="button">🗑️ 기록 전체 삭제</button>
+<button id="clearHistory" class="secondary danger" type="button">기록 삭제</button>
+</div>
+<ol id="historyList" class="history"></ol>
+</section>
+
+<section class="card">
+<h2>🚫 이건 싫어! 메뉴 제외</h2>
+<p class="muted">어제 먹었거나 오늘 먹기 싫은 음식에 체크하세요. 삭제하지 않고 룰렛에서만 제외됩니다.</p>
+<p id="excludeCount" class="muted"></p>
+<button id="clearExcluded" class="secondary" type="button">제외 설정 모두 해제</button>
 </section>
 
 <section class="card">
 <h2>📋 후보 메뉴 관리</h2>
-<p style="color:#64748b;font-size:14px">원하는 메뉴를 추가하거나 먹고 싶지 않은 메뉴를 제외하세요.</p>
-<form class="menu-form" id="menuForm">
-<input type="text" class="menu-input" id="menuInput" placeholder="메뉴 입력 (예: 치킨)" maxlength="30" aria-label="추가할 메뉴" required>
-<button class="add-btn" type="submit">추가</button>
+<p class="muted">체크박스는 일시적 제외, × 버튼은 메뉴 삭제입니다.</p>
+<form id="menuForm" class="row">
+<input id="menuInput" type="text" maxlength="30" placeholder="추가할 메뉴 (예: 치킨)" aria-label="추가할 메뉴" required>
+<button class="small-btn" type="submit" id="addBtn">추가</button>
 </form>
-<div class="menu-list" id="menuList"></div>
-<button class="reset-btn" id="resetBtn" type="button">🔄 전체 메뉴 초기화</button>
+<div id="menuList" class="menu-grid"></div>
+<button id="resetMenus" class="secondary danger" style="margin-top:18px" type="button">🔄 기본 메뉴로 초기화</button>
+</section>
+
+<section class="card">
+<h2>💰 1/N 계산기</h2>
+<p class="muted">식사 총금액과 인원을 입력하면 1인당 부담액을 계산합니다.</p>
+<div class="calc-grid">
+<label>총금액 (원)
+<input id="totalAmount" type="number" min="0" max="1000000000000" step="1" value="30000">
+</label>
+<label>인원 (명)
+<input id="peopleCount" type="number" min="1" max="1000000" step="1" value="3">
+</label>
+</div>
+<div class="calc-result" id="calcResult" role="status" aria-live="polite"></div>
+<p class="muted">원 단위로 나누어떨어지지 않으면 일부 인원이 1원씩 더 부담하도록 계산합니다.</p>
 </section>
 
 <footer>오늘 뭐 먹지? © 2026 | Dinner Roulette</footer>
@@ -90,316 +137,290 @@ footer{text-align:center;color:#94a3b8;font-size:12px;padding:20px}
 <script>
 "use strict";
 
-const defaultMenus = {
- "한식":["김치찌개","된장찌개","제육볶음","삼겹살","불고기","비빔밥","순두부찌개","국밥","갈비탕","닭갈비","찜닭","감자탕"],
- "중식":["짜장면","짬뽕","탕수육","마라탕","볶음밥","마파두부","양꼬치","꿔바로우","유린기","고추잡채","울면","마라샹궈"],
- "일식":["초밥","라멘","돈카츠","우동","규동","가츠동","오코노미야키","카레라이스","사케동","텐동","소바","야키소바"],
- "양식":["파스타","피자","스테이크","햄버거","리조또","샐러드","그라탱","샌드위치","필라프","라자냐","바비큐","오믈렛"],
- "분식":["떡볶이","김밥","라볶이","순대","튀김","쫄면","어묵","돈가스김밥","치즈떡볶이","비빔국수","잔치국수","만두"],
- "아시안":["쌀국수","팟타이","나시고렝","분짜","똠얌꿍","반미","푸팟퐁커리","월남쌈","카오팟","인도커리","탄두리치킨","미고렝"]
+const defaults={
+"한식":["김치찌개","된장찌개","제육볶음","삼겹살","불고기","비빔밥","순두부찌개","국밥","갈비탕","닭갈비","찜닭","감자탕"],
+"중식":["짜장면","짬뽕","탕수육","마라탕","볶음밥","마파두부","양꼬치","꿔바로우","유린기","고추잡채","울면","마라샹궈"],
+"일식":["초밥","라멘","돈카츠","우동","규동","가츠동","오코노미야키","카레라이스","사케동","텐동","소바","야키소바"],
+"양식":["파스타","피자","스테이크","햄버거","리조또","샐러드","그라탱","샌드위치","필라프","라자냐","바비큐","오믈렛"],
+"분식":["떡볶이","김밥","라볶이","순대","튀김","쫄면","어묵","돈가스김밥","치즈떡볶이","비빔국수","잔치국수","만두"],
+"아시안":["쌀국수","팟타이","나시고렝","분짜","똠얌꿍","반미","푸팟퐁커리","월남쌈","카오팟","인도커리","탄두리치킨","미고렝"]
 };
 
-const STORAGE_KEY = "dinnerRouletteMenusV1";
-const HISTORY_KEY = "dinnerRouletteHistoryV1";
-const TAU = Math.PI * 2;
-const $ = id => document.getElementById(id);
+const MENU_KEY="dinnerRouletteMenusV1";
+const HISTORY_KEY="dinnerRouletteHistoryV1";
+const EXCLUDE_KEY="dinnerRouletteExcludedV1";
+const SOUND_KEY="dinnerRouletteSoundV1";
+const TAU=Math.PI*2;
+const $=id=>document.getElementById(id);
+const clone=x=>JSON.parse(JSON.stringify(x));
 
-function cloneDefaults(){
- return JSON.parse(JSON.stringify(defaultMenus));
+function read(key,fallback){
+try{
+const raw=localStorage.getItem(key);
+return raw===null?fallback:JSON.parse(raw);
+}catch(e){return fallback;}
 }
-
-function loadMenus(){
- try{
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if(!saved)return cloneDefaults();
-  const parsed = JSON.parse(saved);
-  const result = {};
-  for(const category of Object.keys(defaultMenus)){
-   if(!Array.isArray(parsed[category]))return cloneDefaults();
-   result[category] = parsed[category]
-    .filter(x=>typeof x==="string"&&x.trim()&&x.length<=30)
-    .slice(0,100);
-  }
-  return result;
- }catch(e){return cloneDefaults();}
-}
-
-function loadHistory(){
- try{
-  const parsed=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
-  return Array.isArray(parsed)
-   ? parsed.filter(x=>typeof x==="string"&&x.length<=30).slice(0,5)
-   : [];
- }catch(e){return [];}
-}
-
 function save(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));}
- catch(e){console.warn("브라우저 저장이 제한되었습니다.");}
+try{localStorage.setItem(key,JSON.stringify(value));}
+catch(e){console.warn("저장할 수 없는 환경입니다.");}
 }
-
+function loadMenus(){
+const raw=read(MENU_KEY,null);
+if(!raw||typeof raw!=="object")return clone(defaults);
+const result={};
+for(const category of Object.keys(defaults)){
+if(!Array.isArray(raw[category]))return clone(defaults);
+result[category]=raw[category].filter(x=>typeof x==="string"&&x.trim()&&x.length<=30).slice(0,100);
+}
+return result;
+}
 let menus=loadMenus();
-let history=loadHistory();
-let selectedCategory="전체";
-let rotation=0;
-let spinning=false;
+let history=read(HISTORY_KEY,[]);
+if(!Array.isArray(history))history=[];
+history=history.filter(x=>typeof x==="string"&&x.length<=30).slice(0,5);
+let excluded=read(EXCLUDE_KEY,[]);
+if(!Array.isArray(excluded))excluded=[];
+excluded=excluded.filter(x=>typeof x==="string").slice(0,600);
+let soundEnabled=read(SOUND_KEY,true)!==false;
+let category="전체",rotation=0,spinning=false,lastWinner="";
+let audioContext=null,tickTimer=null;
 
 const canvas=$("wheel");
 const ctx=canvas.getContext("2d");
 const colors=["#6366f1","#f97316","#06b6d4","#e11d48","#10b981","#8b5cf6","#eab308","#2563eb","#db2777","#14b8a6"];
 
-function getMenus(){
- return selectedCategory==="전체"
-  ? Object.values(menus).flat()
-  : menus[selectedCategory]||[];
+function allMenus(){return Object.values(menus).flat();}
+function visibleMenus(){
+const list=category==="전체"?allMenus():menus[category];
+return list.filter(name=>!excluded.includes(name));
+}
+function listedMenus(){return category==="전체"?allMenus():menus[category];}
+
+function draw(){
+const list=visibleMenus(),n=list.length,c=300,r=285;
+ctx.clearRect(0,0,600,600);
+if(!n){
+ctx.beginPath();ctx.arc(c,c,r,0,TAU);ctx.fillStyle="#e2e8f0";ctx.fill();
+ctx.fillStyle="#475569";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 23px Arial";
+ctx.fillText("선택 가능한 메뉴가 없습니다",c,c,480);return;
+}
+const slice=TAU/n;
+list.forEach((name,i)=>{
+const a=-Math.PI/2+rotation+i*slice;
+ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,r,a,a+slice);ctx.closePath();
+ctx.fillStyle=colors[i%colors.length];ctx.fill();
+ctx.strokeStyle="white";ctx.lineWidth=n>40?.5:2;ctx.stroke();
+ctx.save();ctx.translate(c,c);ctx.rotate(a+slice/2);
+ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="white";
+ctx.font=`bold ${n>48?10:n>24?12:n>12?15:21}px Arial`;
+ctx.fillText(n>24?String(i+1):name,r-18,0,r-75);
+ctx.restore();
+});
+ctx.beginPath();ctx.arc(c,c,31,0,TAU);ctx.fillStyle="white";ctx.fill();
+ctx.fillStyle="#4f46e5";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 23px Arial";ctx.fillText("GO",c,c);
 }
 
 function renderCategories(){
- const box=$("categories");
- box.replaceChildren();
- ["전체",...Object.keys(defaultMenus)].forEach(category=>{
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="category-btn";
-  button.textContent=category==="전체"?"🎲 전체":category;
-  button.classList.toggle("active",selectedCategory===category);
-  button.setAttribute("aria-pressed",String(selectedCategory===category));
-  button.disabled=spinning;
-  button.addEventListener("click",()=>{
-   if(spinning)return;
-   selectedCategory=category;
-   rotation=0;
-   $("result").textContent="오늘의 저녁 메뉴는?";
-   render();
-  });
-  box.appendChild(button);
- });
+const box=$("categories");box.replaceChildren();
+["전체",...Object.keys(defaults)].forEach(name=>{
+const b=document.createElement("button");b.type="button";b.className="category-btn";
+b.textContent=name==="전체"?"🎲 전체":name;
+b.classList.toggle("active",name===category);
+b.setAttribute("aria-pressed",String(name===category));
+b.disabled=spinning;
+b.addEventListener("click",()=>{
+if(spinning)return;
+category=name;rotation=0;lastWinner="";$("result").textContent="오늘의 저녁 메뉴는?";
+updateMap();render();
+});
+box.appendChild(b);
+});
 }
 
-function drawWheel(){
- const list=getMenus();
- const count=list.length;
- const center=300;
- const radius=285;
- ctx.clearRect(0,0,600,600);
-
- if(count===0){
-  ctx.beginPath();
-  ctx.arc(center,center,radius,0,TAU);
-  ctx.fillStyle="#e2e8f0";
-  ctx.fill();
-  ctx.fillStyle="#475569";
-  ctx.font="bold 25px Arial";
-  ctx.textAlign="center";
-  ctx.textBaseline="middle";
-  ctx.fillText("메뉴를 추가해 주세요",center,center);
-  return;
- }
-
- const slice=TAU/count;
- list.forEach((menu,index)=>{
-  const start=-Math.PI/2+rotation+index*slice;
-  ctx.beginPath();
-  ctx.moveTo(center,center);
-  ctx.arc(center,center,radius,start,start+slice);
-  ctx.closePath();
-  ctx.fillStyle=colors[index%colors.length];
-  ctx.fill();
-  ctx.strokeStyle="#ffffff";
-  ctx.lineWidth=count>40?.5:2;
-  ctx.stroke();
-
-  const label=count>24?String(index+1):menu;
-  ctx.save();
-  ctx.translate(center,center);
-  ctx.rotate(start+slice/2);
-  ctx.textAlign="right";
-  ctx.textBaseline="middle";
-  ctx.fillStyle="#ffffff";
-  const fontSize=count>48?10:count>24?12:count>12?15:21;
-  ctx.font=`bold ${fontSize}px Arial`;
-  ctx.fillText(label,radius-18,0,radius-75);
-  ctx.restore();
- });
-
- ctx.beginPath();
- ctx.arc(center,center,31,0,TAU);
- ctx.fillStyle="#ffffff";
- ctx.fill();
- ctx.fillStyle="#4f46e5";
- ctx.font="bold 23px Arial";
- ctx.textAlign="center";
- ctx.textBaseline="middle";
- ctx.fillText("GO",center,center);
+function renderMenus(){
+const box=$("menuList");box.replaceChildren();
+const list=listedMenus();
+if(!list.length){const p=document.createElement("p");p.textContent="등록된 메뉴가 없습니다.";box.appendChild(p);return;}
+list.forEach(name=>{
+const item=document.createElement("div");item.className="menu-item";
+const checked=excluded.includes(name);
+item.classList.toggle("excluded",checked);
+const label=document.createElement("label");
+const input=document.createElement("input");input.type="checkbox";input.checked=checked;input.disabled=spinning;
+input.addEventListener("change",()=>{
+if(input.checked){if(!excluded.includes(name))excluded.push(name);}
+else excluded=excluded.filter(x=>x!==name);
+save(EXCLUDE_KEY,excluded);rotation=0;render();
+});
+const text=document.createElement("span");text.textContent=name;
+label.append(input,text);
+const del=document.createElement("button");del.type="button";del.className="remove";del.textContent="×";del.disabled=spinning;
+del.setAttribute("aria-label",name+" 삭제");
+del.addEventListener("click",()=>{
+if(spinning)return;
+const keys=category==="전체"?Object.keys(menus):[category];
+for(const key of keys){
+const index=menus[key].indexOf(name);
+if(index>=0){menus[key].splice(index,1);break;}
+}
+if(!allMenus().includes(name))excluded=excluded.filter(x=>x!==name);
+save(MENU_KEY,menus);save(EXCLUDE_KEY,excluded);rotation=0;render();
+});
+item.append(label,del);box.appendChild(item);
+});
 }
 
 function renderHistory(){
- const box=$("historyList");
- box.replaceChildren();
-
- if(history.length===0){
-  const empty=document.createElement("li");
-  empty.className="history-empty";
-  empty.textContent="아직 추천 기록이 없습니다.";
-  box.appendChild(empty);
- }else{
-  history.forEach((menu,index)=>{
-   const item=document.createElement("li");
-   item.textContent=`${index+1}. 🍽️ ${menu}`;
-   box.appendChild(item);
-  });
- }
- $("clearHistoryBtn").disabled=spinning||history.length===0;
+const box=$("historyList");box.replaceChildren();
+if(!history.length){
+const li=document.createElement("li");li.textContent="아직 추천 기록이 없습니다.";box.appendChild(li);
+}else history.forEach((name,i)=>{
+const li=document.createElement("li");li.textContent=`${i+1}. 🍽️ ${name}`;box.appendChild(li);
+});
+$("clearHistory").disabled=spinning||!history.length;
 }
 
-function renderMenuList(){
- const box=$("menuList");
- box.replaceChildren();
- const list=getMenus();
-
- if(list.length===0){
-  const empty=document.createElement("p");
-  empty.textContent="등록된 메뉴가 없습니다.";
-  box.appendChild(empty);
-  return;
- }
-
- list.forEach(menu=>{
-  const item=document.createElement("div");
-  item.className="menu-item";
-  const name=document.createElement("span");
-  name.textContent=menu;
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="delete-btn";
-  button.textContent="×";
-  button.disabled=spinning;
-  button.setAttribute("aria-label",menu+" 삭제");
-
-  button.addEventListener("click",()=>{
-   if(spinning)return;
-   const categories=selectedCategory==="전체"
-    ?Object.keys(menus):[selectedCategory];
-
-   for(const category of categories){
-    const index=menus[category].indexOf(menu);
-    if(index!==-1){
-     menus[category].splice(index,1);
-     break;
-    }
-   }
-   save(STORAGE_KEY,menus);
-   $("result").textContent="오늘의 저녁 메뉴는?";
-   render();
-  });
-
-  item.append(name,button);
-  box.appendChild(item);
- });
+function updateMap(){
+const n=$("naverMap"),g=$("googleMap");
+if(!lastWinner){
+$("mapStatus").textContent="먼저 룰렛을 돌려주세요.";
+[n,g].forEach(a=>{a.removeAttribute("href");a.setAttribute("aria-disabled","true");});
+return;
+}
+const query="광주광역시 "+lastWinner+" 맛집";
+$("mapStatus").textContent="검색 메뉴: "+query;
+n.href="https://map.naver.com/p/search/"+encodeURIComponent(query);
+g.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);
+[n,g].forEach(a=>a.setAttribute("aria-disabled","false"));
 }
 
 function render(){
- renderCategories();
- renderMenuList();
- drawWheel();
- renderHistory();
- $("menuCount").textContent=getMenus().length+"개 메뉴";
- $("spinBtn").disabled=spinning||getMenus().length===0;
- $("menuInput").disabled=spinning;
- document.querySelector(".add-btn").disabled=spinning;
- $("resetBtn").disabled=spinning;
+renderCategories();renderMenus();renderHistory();draw();
+$("menuCount").textContent=visibleMenus().length+"개 후보";
+$("excludeCount").textContent="현재 제외된 메뉴: "+listedMenus().filter(x=>excluded.includes(x)).length+"개";
+$("spinBtn").disabled=spinning||visibleMenus().length===0;
+$("menuInput").disabled=spinning;
+$("addBtn").disabled=spinning;
+$("resetMenus").disabled=spinning;
+$("clearExcluded").disabled=spinning||excluded.length===0;
+$("soundToggle").checked=soundEnabled;
+$("soundToggle").disabled=spinning;
+}
+
+function tone(frequency,duration=0.1,delay=0,volume=0.04){
+if(!soundEnabled||!audioContext)return;
+try{
+const t=audioContext.currentTime+delay;
+const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+osc.type="sine";osc.frequency.setValueAtTime(frequency,t);
+gain.gain.setValueAtTime(volume,t);
+gain.gain.exponentialRampToValueAtTime(0.001,t+duration);
+osc.connect(gain);gain.connect(audioContext.destination);
+osc.start(t);osc.stop(t+duration);
+}catch(e){}
+}
+function startAudio(){
+if(!soundEnabled)return;
+try{
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+if(!AudioCtx)return;
+if(!audioContext)audioContext=new AudioCtx();
+if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+}catch(e){}
+}
+function winSound(){
+tone(659,.18,0,.06);
+tone(784,.18,.18,.06);
+tone(1047,.4,.36,.06);
+}
+function spinSound(){
+if(tickTimer)clearInterval(tickTimer);
+let note=0;
+tickTimer=setInterval(()=>{
+tone([523,659,784,659][note++%4],.09,0,.025);
+},180);
+}
+function stopSound(){
+if(tickTimer){clearInterval(tickTimer);tickTimer=null;}
 }
 
 function spin(){
- if(spinning)return;
- const list=getMenus();
- const count=list.length;
- if(!count){
-  $("result").textContent="먼저 메뉴를 추가해 주세요!";
-  return;
- }
+if(spinning)return;
+const list=visibleMenus(),n=list.length;
+if(!n){$("result").textContent="메뉴를 추가하거나 제외 설정을 해제해 주세요.";return;}
+spinning=true;render();startAudio();spinSound();
+$("spinBtn").textContent="🎡 룰렛 돌아가는 중...";
+$("result").textContent="오늘의 저녁을 고르는 중...";
+const selected=Math.floor(Math.random()*n);
+const slice=TAU/n,start=rotation,target=-(selected+.5)*slice;
+const extra=((target-start)%TAU+TAU)%TAU;
+const end=start+TAU*6+extra,duration=4200,t0=performance.now();
 
- spinning=true;
- render();
- $("spinBtn").textContent="🎡 룰렛 돌아가는 중...";
- $("result").textContent="오늘의 저녁을 고르는 중...";
-
- const selected=Math.floor(Math.random()*count);
- const slice=TAU/count;
- const startRotation=rotation;
- const targetRotation=-(selected+.5)*slice;
- const extra=((targetRotation-startRotation)%TAU+TAU)%TAU;
- const endRotation=startRotation+TAU*6+extra;
- const duration=4200;
- const startTime=performance.now();
-
- function animate(now){
-  const progress=Math.min((now-startTime)/duration,1);
-  const eased=1-Math.pow(1-progress,4);
-  rotation=startRotation+(endRotation-startRotation)*eased;
-  drawWheel();
-
-  if(progress<1){
-   requestAnimationFrame(animate);
-  }else{
-   rotation%=TAU;
-   spinning=false;
-   $("spinBtn").textContent="🔄 다시 돌리기";
-   $("result").textContent="🎉 오늘의 저녁은 "+list[selected]+"!";
-
-   history.unshift(list[selected]);
-   history=history.slice(0,5);
-   save(HISTORY_KEY,history);
-   render();
-  }
- }
- requestAnimationFrame(animate);
+function frame(now){
+const p=Math.min(1,(now-t0)/duration),ease=1-Math.pow(1-p,4);
+rotation=start+(end-start)*ease;draw();
+if(p<1){requestAnimationFrame(frame);return;}
+rotation%=TAU;spinning=false;stopSound();winSound();
+lastWinner=list[selected];
+$("spinBtn").textContent="🔄 다시 돌리기";
+$("result").textContent="🎉 오늘의 저녁은 "+lastWinner+"!";
+history.unshift(lastWinner);history=history.slice(0,5);save(HISTORY_KEY,history);
+updateMap();render();
+}
+requestAnimationFrame(frame);
 }
 
-$("menuForm").addEventListener("submit",event=>{
- event.preventDefault();
- if(spinning)return;
- const name=$("menuInput").value.trim();
- if(!name)return;
-
- const category=selectedCategory==="전체"?"한식":selectedCategory;
- if(menus[category].includes(name)){
-  $("result").textContent="이미 등록된 메뉴입니다.";
-  return;
- }
- if(menus[category].length>=100){
-  $("result").textContent="카테고리당 최대 100개까지 등록할 수 있습니다.";
-  return;
- }
-
- menus[category].push(name);
- $("menuInput").value="";
- save(STORAGE_KEY,menus);
- $("result").textContent="메뉴가 추가되었습니다!";
- render();
-});
-
-$("resetBtn").addEventListener("click",()=>{
- if(spinning)return;
- if(!confirm("추가하거나 삭제한 메뉴를 모두 초기화하시겠습니까?"))return;
- menus=cloneDefaults();
- rotation=0;
- save(STORAGE_KEY,menus);
- $("result").textContent="메뉴가 초기화되었습니다!";
- $("spinBtn").textContent="🎡 룰렛 돌리기!";
- render();
-});
-
-$("clearHistoryBtn").addEventListener("click",()=>{
- if(spinning||history.length===0)return;
- if(!confirm("최근 추천 기록을 모두 삭제하시겠습니까?"))return;
- history=[];
- save(HISTORY_KEY,history);
- renderHistory();
-});
-
 $("spinBtn").addEventListener("click",spin);
+$("soundToggle").addEventListener("change",e=>{
+soundEnabled=e.target.checked;save(SOUND_KEY,soundEnabled);
+if(!soundEnabled)stopSound();
+});
+$("menuForm").addEventListener("submit",e=>{
+e.preventDefault();if(spinning)return;
+const name=$("menuInput").value.trim();
+if(!name)return;
+const key=category==="전체"?"한식":category;
+if(menus[key].includes(name)){$("result").textContent="이미 등록된 메뉴입니다.";return;}
+if(menus[key].length>=100){$("result").textContent="카테고리당 최대 100개까지 등록할 수 있습니다.";return;}
+menus[key].push(name);$("menuInput").value="";
+save(MENU_KEY,menus);render();
+});
+$("resetMenus").addEventListener("click",()=>{
+if(spinning||!confirm("기본 메뉴로 초기화하시겠습니까?"))return;
+menus=clone(defaults);excluded=[];rotation=0;
+save(MENU_KEY,menus);save(EXCLUDE_KEY,excluded);render();
+});
+$("clearExcluded").addEventListener("click",()=>{
+if(spinning)return;
+excluded=[];save(EXCLUDE_KEY,excluded);rotation=0;render();
+});
+$("clearHistory").addEventListener("click",()=>{
+if(spinning||!history.length||!confirm("최근 기록을 삭제하시겠습니까?"))return;
+history=[];save(HISTORY_KEY,history);renderHistory();
+});
+
+function calculate(){
+const amount=Number($("totalAmount").value);
+const people=Number($("peopleCount").value);
+const box=$("calcResult");
+if(!Number.isSafeInteger(amount)||amount<0||amount>1e12||
+   !Number.isSafeInteger(people)||people<1||people>1e6){
+box.textContent="올바른 금액과 인원을 입력해 주세요.";return;
+}
+const base=Math.floor(amount/people),remainder=amount%people;
+const fmt=n=>n.toLocaleString("ko-KR")+"원";
+if(remainder===0){
+box.textContent="1인당 "+fmt(base);
+}else{
+box.textContent=`${remainder.toLocaleString("ko-KR")}명은 ${fmt(base+1)}, 나머지 ${people-remainder}명은 ${fmt(base)}`;
+}
+}
+$("totalAmount").addEventListener("input",calculate);
+$("peopleCount").addEventListener("input",calculate);
+
+updateMap();
 render();
+calculate();
 </script>
 </body>
 </html>
